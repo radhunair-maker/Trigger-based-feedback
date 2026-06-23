@@ -1,0 +1,1966 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Life Insurance and Savings - Zurich Middle East</title>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --blue: #003399;
+    --blue-dark: #002277;
+    --blue-light: #0055cc;
+    --accent: #009FE3;
+    --white: #ffffff;
+    --gray-light: #f5f7fa;
+    --gray-mid: #e8ecf2;
+    --gray-text: #6b7280;
+    --text: #1a1a2e;
+    --qp-blue: #2B6BFF;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    color: var(--text);
+    background: var(--white);
+    overflow-x: hidden;
+  }
+
+  .top-bar {
+    background: var(--blue-dark);
+    color: rgba(255,255,255,0.85);
+    font-size: 12px;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 20px;
+    padding: 6px 40px;
+  }
+  .top-bar a { color: inherit; text-decoration: none; }
+  .top-bar a:hover { color: #fff; text-decoration: underline; }
+
+  nav {
+    background: var(--white);
+    border-bottom: 1px solid var(--gray-mid);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 10px rgba(0,0,51,0.07);
+  }
+  .nav-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 24px;
+    height: 68px;
+  }
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+  }
+  .logo-icon {
+    width: 44px;
+    height: 44px;
+    background: var(--blue);
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 20px;
+    font-weight: 900;
+    letter-spacing: -2px;
+    font-family: 'Source Serif 4', serif;
+  }
+  .logo-text {
+    font-family: 'Source Serif 4', serif;
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--blue);
+    letter-spacing: -0.3px;
+  }
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    list-style: none;
+  }
+  .nav-links li a {
+    color: var(--text);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    padding: 8px 14px;
+    border-radius: 4px;
+    transition: background 0.15s, color 0.15s;
+    white-space: nowrap;
+  }
+  .nav-links li a:hover { background: var(--gray-light); color: var(--blue); }
+  .nav-links li a.active { color: var(--blue); }
+  .nav-btn {
+    background: var(--blue);
+    color: white !important;
+    border-radius: 6px !important;
+    padding: 8px 18px !important;
+  }
+  .nav-btn:hover { background: var(--blue-dark) !important; color: white !important; }
+
+  .hero {
+    background: linear-gradient(135deg, var(--blue) 0%, #0044bb 55%, var(--accent) 100%);
+    color: white;
+    padding: 90px 24px 80px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -80px; right: -80px;
+    width: 420px; height: 420px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.06);
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -100px; left: -60px;
+    width: 300px; height: 300px;
+    border-radius: 50%;
+    background: rgba(0,159,227,0.15);
+  }
+  .hero-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+    position: relative;
+    z-index: 1;
+  }
+  .hero-badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.3);
+    color: #dff0ff;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 5px 14px;
+    border-radius: 20px;
+    margin-bottom: 20px;
+  }
+  .hero h1 {
+    font-family: 'Source Serif 4', serif;
+    font-size: clamp(34px, 4vw, 52px);
+    font-weight: 300;
+    line-height: 1.2;
+    margin-bottom: 20px;
+  }
+  .hero h1 em { font-style: italic; font-weight: 400; color: #a8d4ff; }
+  .hero p {
+    font-size: 16px;
+    line-height: 1.7;
+    opacity: 0.88;
+    margin-bottom: 32px;
+    max-width: 480px;
+  }
+  .hero-btns { display: flex; gap: 14px; flex-wrap: wrap; }
+  .btn-white {
+    background: white;
+    color: var(--blue);
+    padding: 13px 28px;
+    border-radius: 6px;
+    font-weight: 600;
+    font-size: 14px;
+    text-decoration: none;
+    transition: transform 0.15s, box-shadow 0.15s;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.12);
+  }
+  .btn-white:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0,0,0,0.18); }
+  .btn-outline {
+    border: 2px solid rgba(255,255,255,0.6);
+    color: white;
+    padding: 13px 28px;
+    border-radius: 6px;
+    font-weight: 600;
+    font-size: 14px;
+    text-decoration: none;
+    transition: background 0.15s;
+  }
+  .btn-outline:hover { background: rgba(255,255,255,0.12); }
+  .hero-visual {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 16px;
+    padding: 36px;
+    backdrop-filter: blur(10px);
+  }
+  .hero-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+  .stat-card {
+    background: rgba(255,255,255,0.1);
+    border-radius: 10px;
+    padding: 20px;
+    text-align: center;
+  }
+  .stat-card .num {
+    font-family: 'Source Serif 4', serif;
+    font-size: 32px;
+    font-weight: 600;
+    color: #a8d4ff;
+    display: block;
+  }
+  .stat-card .lbl {
+    font-size: 12px;
+    opacity: 0.8;
+    margin-top: 4px;
+    line-height: 1.4;
+  }
+
+  .section { padding: 80px 24px; }
+  .section-inner { max-width: 1200px; margin: 0 auto; }
+  .section-label {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 10px;
+  }
+  .section-title {
+    font-family: 'Source Serif 4', serif;
+    font-size: clamp(28px, 3vw, 42px);
+    font-weight: 300;
+    line-height: 1.25;
+    color: var(--text);
+    margin-bottom: 14px;
+  }
+  .section-title em { font-style: italic; color: var(--blue); font-weight: 400; }
+  .section-sub {
+    font-size: 16px;
+    color: var(--gray-text);
+    max-width: 580px;
+    line-height: 1.7;
+    margin-bottom: 50px;
+  }
+
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+  .product-card {
+    background: var(--gray-light);
+    border-radius: 12px;
+    padding: 32px 28px;
+    border: 1px solid var(--gray-mid);
+    transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    text-decoration: none;
+    color: inherit;
+    display: block;
+  }
+  .product-card::before {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--blue);
+    transform: scaleX(0);
+    transition: transform 0.2s;
+  }
+  .product-card:hover { transform: translateY(-4px); box-shadow: 0 12px 35px rgba(0,51,153,0.1); border-color: #c5d4f5; }
+  .product-card:hover::before { transform: scaleX(1); }
+  .product-icon {
+    width: 48px; height: 48px;
+    border-radius: 10px;
+    background: var(--blue);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px;
+    margin-bottom: 18px;
+  }
+  .product-card h3 { font-size: 18px; font-weight: 600; margin-bottom: 10px; color: var(--text); }
+  .product-card p { font-size: 14px; color: var(--gray-text); line-height: 1.6; }
+  .product-card .arrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--blue);
+    font-weight: 600;
+    font-size: 13px;
+    margin-top: 16px;
+  }
+
+  .why-section { background: var(--blue); color: white; padding: 80px 24px; }
+  .why-inner { max-width: 1200px; margin: 0 auto; }
+  .why-inner .section-label { color: rgba(168,212,255,0.9); }
+  .why-inner .section-title { color: white; }
+  .why-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+    margin-top: 50px;
+  }
+  .why-card {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 12px;
+    padding: 28px 22px;
+    text-align: center;
+  }
+  .why-num {
+    font-family: 'Source Serif 4', serif;
+    font-size: 42px;
+    font-weight: 600;
+    color: #a8d4ff;
+    line-height: 1;
+  }
+  .why-card p { font-size: 13px; opacity: 0.8; margin-top: 10px; line-height: 1.5; }
+
+  .testimonials { background: var(--gray-light); padding: 80px 24px; }
+  .testi-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-top: 40px;
+  }
+  .testi-card {
+    background: white;
+    border-radius: 12px;
+    padding: 28px;
+    border: 1px solid var(--gray-mid);
+    box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+  }
+  .stars { color: #f59e0b; font-size: 14px; margin-bottom: 12px; }
+  .testi-card blockquote {
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--gray-text);
+    font-style: italic;
+  }
+  .testi-name { font-weight: 600; font-size: 14px; margin-top: 16px; color: var(--text); }
+
+  .help-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+  .help-card {
+    background: white;
+    border: 1px solid var(--gray-mid);
+    border-radius: 12px;
+    padding: 28px;
+    transition: border-color 0.2s;
+  }
+  .help-card:hover { border-color: var(--blue); }
+  .help-card h3 { font-size: 16px; font-weight: 600; margin: 14px 0 8px; }
+  .help-card p { font-size: 14px; color: var(--gray-text); line-height: 1.6; }
+  .help-card a { color: var(--blue); font-weight: 600; font-size: 13px; text-decoration: none; display: inline-block; margin-top: 12px; }
+
+  footer {
+    background: #0d1b3e;
+    color: rgba(255,255,255,0.75);
+    padding: 60px 24px 30px;
+  }
+  .footer-inner { max-width: 1200px; margin: 0 auto; }
+  .footer-top {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 40px;
+    margin-bottom: 48px;
+  }
+  .footer-brand .logo-text { color: white; font-size: 24px; }
+  .footer-brand p { font-size: 13px; line-height: 1.7; margin-top: 12px; }
+  .footer-col h4 { font-size: 13px; font-weight: 600; color: white; letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 16px; }
+  .footer-col ul { list-style: none; }
+  .footer-col ul li { margin-bottom: 9px; }
+  .footer-col ul li a { color: rgba(255,255,255,0.65); text-decoration: none; font-size: 13px; transition: color 0.15s; }
+  .footer-col ul li a:hover { color: white; }
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.1);
+    padding-top: 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .footer-bottom a { color: rgba(255,255,255,0.55); text-decoration: none; }
+  .footer-bottom a:hover { color: white; }
+  .social-links { display: flex; gap: 12px; }
+  .social-links a {
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.1);
+    display: flex; align-items: center; justify-content: center;
+    color: white;
+    font-size: 13px;
+    text-decoration: none;
+    transition: background 0.15s;
+  }
+  .social-links a:hover { background: var(--blue-light); }
+
+  .survey-section {
+    background: var(--gray-light);
+    padding: 80px 24px;
+    border-top: 1px solid var(--gray-mid);
+  }
+  .survey-section .section-inner { max-width: 1200px; margin: 0 auto; }
+  .survey-link-card {
+    margin-top: 36px;
+    background: white;
+    border: 1px solid var(--gray-mid);
+    border-radius: 16px;
+    padding: 56px 40px;
+    text-align: center;
+    box-shadow: 0 8px 40px rgba(0,51,153,0.08);
+  }
+  .survey-icon { font-size: 48px; margin-bottom: 20px; }
+  .survey-link-card h3 {
+    font-family: 'Source Serif 4', serif;
+    font-size: 26px;
+    font-weight: 400;
+    color: var(--text);
+    margin-bottom: 12px;
+  }
+  .survey-link-card p {
+    font-size: 15px;
+    color: var(--gray-text);
+    max-width: 480px;
+    margin: 0 auto 32px;
+    line-height: 1.7;
+  }
+  .survey-cta-btn {
+    display: inline-block;
+    background: var(--blue);
+    color: white;
+    padding: 15px 40px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 16px;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.15s, box-shadow 0.15s;
+    box-shadow: 0 4px 18px rgba(0,51,153,0.2);
+  }
+  .survey-cta-btn:hover {
+    background: var(--blue-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(0,51,153,0.3);
+  }
+  .survey-url {
+    display: block;
+    margin-top: 20px;
+    font-size: 12px;
+    color: var(--gray-text);
+    letter-spacing: 0.03em;
+  }
+
+  .awards-strip {
+    background: white;
+    padding: 48px 24px;
+    border-bottom: 1px solid var(--gray-mid);
+  }
+  .awards-inner { max-width: 1200px; margin: 0 auto; }
+  .awards-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    justify-content: center;
+  }
+  .award-pill {
+    background: var(--gray-light);
+    border: 1px solid var(--gray-mid);
+    border-radius: 50px;
+    padding: 10px 20px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text);
+  }
+  .award-pill strong { color: var(--blue); }
+
+  /* ── FEEDBACK TAB ── */
+  .feedback-tab {
+    position: fixed;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+  }
+  .feedback-tab-btn {
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
+    transform: rotate(180deg);
+    background: var(--blue);
+    color: white;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    padding: 18px 10px;
+    border: none;
+    border-radius: 6px 0 0 6px;
+    cursor: pointer;
+    box-shadow: -3px 0 16px rgba(0,51,153,0.25);
+    transition: background 0.2s, box-shadow 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .feedback-tab-btn:hover {
+    background: var(--blue-dark);
+    box-shadow: -4px 0 20px rgba(0,51,153,0.35);
+  }
+  .feedback-tab-btn svg { transform: rotate(180deg); }
+
+  /* ── FEEDBACK PANEL ── */
+  .feedback-panel {
+    position: fixed;
+    right: -420px;
+    top: 0;
+    width: 420px;
+    height: 100vh;
+    background: white;
+    box-shadow: -4px 0 30px rgba(0,0,0,0.18);
+    z-index: 10000;
+    display: flex;
+    flex-direction: column;
+    transition: right 0.35s cubic-bezier(0.4,0,0.2,1);
+  }
+  .feedback-panel.open { right: 0; }
+
+  /* Panel header */
+  .feedback-panel-header {
+    background: var(--blue);
+    color: white;
+    padding: 16px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-shrink: 0;
+  }
+  .feedback-panel-header .title {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .feedback-panel-close {
+    background: rgba(255,255,255,0.15);
+    border: none;
+    color: white;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.15s;
+  }
+  .feedback-panel-close:hover { background: rgba(255,255,255,0.28); }
+
+  /* Panel footer — QuestionPro branding */
+  .feedback-panel-footer {
+    flex-shrink: 0;
+    border-top: 1px solid var(--gray-mid);
+    background: #f8faff;
+    padding: 10px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+  .fp-footer-label {
+    font-size: 11px;
+    color: #9ca3af;
+    font-weight: 400;
+    letter-spacing: 0.02em;
+  }
+  .fp-footer-logo {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    text-decoration: none;
+  }
+  /* QP icon: their actual circle-Q mark in brand blue */
+  .fp-footer-logo .qp-icon {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: var(--qp-blue);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .fp-footer-logo .qp-icon svg {
+    width: 10px;
+    height: 10px;
+    fill: white;
+  }
+  .fp-footer-logo .qp-wordmark {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--qp-blue);
+    letter-spacing: -0.2px;
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  .feedback-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.3);
+    z-index: 9998;
+  }
+  .feedback-overlay.visible { display: block; }
+
+  /* ── SURVEY BODY STYLES ── */
+  .fp-body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 28px 24px 24px;
+    display: flex;
+    flex-direction: column;
+  }
+  .fp-intro {
+    text-align: center;
+    margin-bottom: 28px;
+  }
+  .fp-intro p {
+    font-size: 14px;
+    color: var(--gray-text);
+    line-height: 1.6;
+  }
+  .fp-q { margin-bottom: 28px; }
+  .fp-q-label {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text);
+    line-height: 1.5;
+    margin-bottom: 14px;
+  }
+  .fp-opt { font-weight: 400; color: var(--gray-text); font-size: 12px; }
+
+  .fp-nps-scale { margin-bottom: 6px; }
+  .fp-nps-row {
+    display: flex;
+    gap: 4px;
+    flex-wrap: nowrap;
+  }
+  .fp-nps-btn {
+    flex: 1;
+    min-width: 0;
+    height: 38px;
+    border: 2px solid var(--gray-mid);
+    background: white;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text);
+    cursor: pointer;
+    transition: all 0.15s;
+    font-family: 'DM Sans', sans-serif;
+    padding: 0;
+  }
+  .fp-nps-btn:hover { border-color: var(--blue); color: var(--blue); background: #f0f4ff; }
+  .fp-nps-btn.selected { background: var(--blue); border-color: var(--blue); color: white; }
+  .fp-nps-btn.detractor.selected { background: #dc2626; border-color: #dc2626; }
+  .fp-nps-btn.passive.selected  { background: #d97706; border-color: #d97706; }
+  .fp-nps-btn.promoter.selected { background: #16a34a; border-color: #16a34a; }
+  .fp-nps-labels {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: var(--gray-text);
+    margin-top: 6px;
+  }
+  .fp-nps-selected {
+    font-size: 12px;
+    color: var(--blue);
+    font-weight: 600;
+    min-height: 18px;
+    margin-top: 6px;
+  }
+
+  .fp-textarea {
+    width: 100%;
+    border: 2px solid var(--gray-mid);
+    border-radius: 8px;
+    padding: 12px 14px;
+    font-size: 14px;
+    font-family: 'DM Sans', sans-serif;
+    color: var(--text);
+    resize: vertical;
+    transition: border-color 0.15s;
+    box-sizing: border-box;
+    line-height: 1.6;
+  }
+  .fp-textarea:focus { outline: none; border-color: var(--blue); }
+
+  .fp-submit {
+    width: 100%;
+    background: var(--blue);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 14px;
+    font-size: 15px;
+    font-weight: 600;
+    font-family: 'DM Sans', sans-serif;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
+    margin-top: 4px;
+  }
+  .fp-submit:hover { background: var(--blue-dark); transform: translateY(-1px); }
+  .fp-submit:active { transform: translateY(0); }
+  .fp-submit:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+  .fp-privacy {
+    text-align: center;
+    font-size: 11px;
+    color: var(--gray-text);
+    margin-top: 10px;
+  }
+
+  .fp-thanks {
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    gap: 12px;
+  }
+  .fp-thanks-icon {
+    width: 64px; height: 64px;
+    background: #dcfce7;
+    color: #16a34a;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    font-weight: 700;
+    margin: 0 auto 4px;
+  }
+  .fp-thanks h3 {
+    font-family: 'Source Serif 4', serif;
+    font-size: 24px;
+    font-weight: 400;
+    color: var(--text);
+  }
+  .fp-thanks p {
+    font-size: 14px;
+    color: var(--gray-text);
+    line-height: 1.7;
+    max-width: 300px;
+  }
+  .fp-close-btn {
+    margin-top: 8px;
+    background: var(--blue);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 12px 32px;
+    font-size: 14px;
+    font-weight: 600;
+    font-family: 'DM Sans', sans-serif;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  .fp-close-btn:hover { background: var(--blue-dark); }
+
+  /* ── PAGE SWITCHING ── */
+  .page { display: none; }
+  .page.active { display: block; }
+
+  /* ── LIFE INSURANCE PAGE ── */
+  .li-hero {
+    background: linear-gradient(135deg, #001a55 0%, #003399 55%, #1a5fd4 100%);
+    color: white;
+    padding: 72px 24px 64px;
+    position: relative;
+    overflow: hidden;
+  }
+  .li-hero::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 360px; height: 360px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.05);
+  }
+  .li-hero-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+  }
+  .li-hero h1 {
+    font-family: 'Source Serif 4', serif;
+    font-size: clamp(32px, 4vw, 50px);
+    font-weight: 300;
+    line-height: 1.2;
+    margin-bottom: 16px;
+  }
+  .li-hero h1 em { font-style: italic; font-weight: 400; color: #a8d4ff; }
+  .li-hero p { font-size: 17px; opacity: 0.88; max-width: 520px; line-height: 1.7; margin-bottom: 32px; }
+  .li-hero-btns { display: flex; gap: 14px; flex-wrap: wrap; }
+
+  /* Sub-tab bar */
+  .li-tab-bar {
+    background: white;
+    border-bottom: 1px solid var(--gray-mid);
+    position: sticky;
+    top: 68px;
+    z-index: 900;
+    box-shadow: 0 2px 8px rgba(0,0,51,0.05);
+  }
+  .li-tab-bar-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+    display: flex;
+    gap: 0;
+    overflow-x: auto;
+  }
+  .li-tab-bar-inner a {
+    display: block;
+    padding: 16px 22px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--gray-text);
+    text-decoration: none;
+    border-bottom: 3px solid transparent;
+    white-space: nowrap;
+    transition: color 0.15s, border-color 0.15s;
+  }
+  .li-tab-bar-inner a:hover { color: var(--blue); }
+  .li-tab-bar-inner a.li-tab-active { color: var(--blue); border-bottom-color: var(--blue); font-weight: 600; }
+
+  /* Product cards for life insurance */
+  .li-products { padding: 72px 24px; background: var(--gray-light); }
+  .li-products-inner { max-width: 1200px; margin: 0 auto; }
+  .li-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+    margin-top: 48px;
+  }
+  .li-card {
+    background: white;
+    border-radius: 14px;
+    border: 1px solid var(--gray-mid);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+    text-decoration: none;
+    color: inherit;
+  }
+  .li-card:hover { transform: translateY(-4px); box-shadow: 0 14px 40px rgba(0,51,153,0.11); border-color: #b8c9f0; }
+  .li-card-top {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 28px 28px 20px;
+    border-bottom: 1px solid var(--gray-mid);
+  }
+  .li-card-icon {
+    width: 52px; height: 52px;
+    border-radius: 12px;
+    background: var(--blue);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 24px;
+    flex-shrink: 0;
+  }
+  .li-card-top h3 { font-size: 18px; font-weight: 600; color: var(--text); margin-bottom: 4px; }
+  .li-card-top .li-badge {
+    display: inline-block;
+    background: #eef2ff;
+    color: var(--blue);
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 10px;
+    border-radius: 20px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  .li-card-top .li-badge-green {
+    background: #f0faf4;
+    color: #15803d;
+  }
+  .li-card-body { padding: 22px 28px 26px; flex: 1; }
+  .li-card-body p { font-size: 14px; color: var(--gray-text); line-height: 1.7; margin-bottom: 20px; }
+  .li-card-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--blue);
+    font-weight: 600;
+    font-size: 14px;
+    text-decoration: none;
+    transition: gap 0.15s;
+  }
+  .li-card-link:hover { gap: 10px; }
+  .li-card-link::after { content: '→'; }
+
+  /* FAQ on life page */
+  .li-faq { padding: 72px 24px; background: white; }
+  .li-faq-inner { max-width: 780px; margin: 0 auto; }
+  .li-faq-item {
+    border-bottom: 1px solid var(--gray-mid);
+    padding: 20px 0;
+  }
+  .li-faq-q {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text);
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    list-style: none;
+    user-select: none;
+  }
+  .li-faq-q::after { content: '+'; font-size: 22px; color: var(--blue); font-weight: 400; flex-shrink: 0; transition: transform 0.2s; }
+  .li-faq-item.open .li-faq-q::after { transform: rotate(45deg); }
+  .li-faq-a { display: none; font-size: 14px; color: var(--gray-text); line-height: 1.75; padding-top: 12px; max-width: 640px; }
+  .li-faq-item.open .li-faq-a { display: block; }
+
+  /* Trust strip */
+  .li-trust {
+    background: var(--blue);
+    color: white;
+    padding: 48px 24px;
+  }
+  .li-trust-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    text-align: center;
+  }
+  .li-trust-num {
+    font-family: 'Source Serif 4', serif;
+    font-size: 38px;
+    font-weight: 300;
+    color: #a8d4ff;
+  }
+  .li-trust-lbl { font-size: 13px; opacity: 0.82; margin-top: 6px; line-height: 1.5; }
+
+  @media (max-width: 900px) {
+    .hero-inner, .products-grid, .why-grid, .testi-grid, .help-grid, .footer-top, .li-grid, .li-trust-inner { grid-template-columns: 1fr; }
+    .hero-visual { display: none; }
+    .awards-row { flex-direction: column; align-items: center; }
+    .feedback-panel { width: 100%; right: -100%; }
+    .feedback-panel.open { right: 0; }
+  }
+
+  /* ── Native Intercept Survey Styles ── */
+  .icp-q-text {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    color: #1a1a2e;
+    line-height: 1.5;
+    margin-bottom: 14px;
+  }
+  .icp-options { display: flex; flex-direction: column; gap: 8px; }
+  .icp-opt {
+    padding: 11px 14px;
+    border: 2px solid #e8ecf2;
+    border-radius: 8px;
+    font-size: 14px;
+    font-family: 'DM Sans', sans-serif;
+    color: #1a1a2e;
+    cursor: pointer;
+    transition: all 0.15s;
+    user-select: none;
+  }
+  .icp-opt:hover { border-color: #003399; background: #f0f4ff; color: #003399; }
+  .icp-opt.selected { border-color: #003399; background: #003399; color: white; font-weight: 600; }
+  .icp-label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    color: #374151;
+    font-family: 'DM Sans', sans-serif;
+    margin-bottom: 5px;
+  }
+  .icp-input {
+    width: 100%;
+    border: 2px solid #e8ecf2;
+    border-radius: 6px;
+    padding: 9px 12px;
+    font-size: 13px;
+    font-family: 'DM Sans', sans-serif;
+    color: #1a1a2e;
+    box-sizing: border-box;
+    transition: border-color 0.15s;
+  }
+  .icp-input:focus { outline: none; border-color: #003399; }
+</style>
+</head>
+<body>
+
+<div class="top-bar">
+  <a href="#">Login</a>
+  <a href="#">Make a claim</a>
+  <a href="#">Get advice</a>
+  <a href="#">Bahrain</a>
+  <a href="#">Qatar</a>
+</div>
+
+<nav>
+  <div class="nav-inner">
+    <a href="#" class="logo" onclick="showPage('home'); return false;">
+      <div class="logo-icon">Z</div>
+      <span class="logo-text">Zurich</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#" id="nav-home" class="active" onclick="showPage('home'); return false;">Our solutions</a></li>
+      <li><a href="#" id="nav-life" onclick="showPage('life'); return false;">Life insurance</a></li>
+      <li><a href="#">Reports</a></li>
+      <li><a href="#">Magazine</a></li>
+      <li><a href="#">About us</a></li>
+      <li><a href="#">Contact us</a></li>
+      <li><a href="#" class="nav-btn">Get advice</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ══ HOME PAGE ══ -->
+<div id="page-home" class="page active">
+
+<section class="hero">
+  <div class="hero-inner">
+    <div>
+      <span class="hero-badge">Licensed by the Central Bank of UAE</span>
+      <h1>Stay <em>safe</em>.<br>Stay <em>protected</em>.<br>Stay <em>ready</em>.</h1>
+      <p>At Zurich Middle East, we're here to help people, families, and employers protect what matters most. For more than 40 years, we've been part of the region with life insurance, savings, and workplace solutions you can rely on.</p>
+      <div class="hero-btns">
+        <a href="#" class="btn-white">Get a quote</a>
+        <a href="#" class="btn-outline">Talk to an adviser</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-stats">
+        <div class="stat-card">
+          <span class="num">277K+</span>
+          <span class="lbl">Customers protected globally</span>
+        </div>
+        <div class="stat-card">
+          <span class="num">$58B</span>
+          <span class="lbl">Total cover in market</span>
+        </div>
+        <div class="stat-card">
+          <span class="num">96%</span>
+          <span class="lbl">Of all life claims paid</span>
+        </div>
+        <div class="stat-card">
+          <span class="num">4.6★</span>
+          <span class="lbl">Google reviews score</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-inner">
+    <div class="section-label">Our Solutions</div>
+    <h2 class="section-title">Global strength, <em>locally</em> by your side.</h2>
+    <p class="section-sub">From safeguarding your income to planning for retirement and building long-term wealth, we're by your side with flexible options designed to support you at every stage.</p>
+    <div class="products-grid">
+      <a href="#" class="product-card" onclick="showPage('life'); return false;">
+        <div class="product-icon">🛡️</div>
+        <h3>Life Insurance</h3>
+        <p>Protect the people you love with comprehensive life coverage designed for your family's future security.</p>
+        <span class="arrow">Learn more →</span>
+      </a>
+      <a href="#" class="product-card">
+        <div class="product-icon">💰</div>
+        <h3>Savings</h3>
+        <p>Build long-term wealth with our range of savings and investment plans tailored for your goals.</p>
+        <span class="arrow">Learn more →</span>
+      </a>
+      <a href="#" class="product-card">
+        <div class="product-icon">🏢</div>
+        <h3>Employee Benefits</h3>
+        <p>Attract and retain talent with competitive employee benefit packages including group protection and savings.</p>
+        <span class="arrow">Learn more →</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="why-section">
+  <div class="why-inner">
+    <div class="section-label">Why Choose Us</div>
+    <h2 class="section-title" style="color:white;">Why <em style="color:#a8d4ff;">choose</em> us?</h2>
+    <div class="why-grid">
+      <div class="why-card">
+        <div class="why-num">73</div>
+        <p><strong>countries</strong> where Zurich pays claims</p>
+      </div>
+      <div class="why-card">
+        <div class="why-num">72h</div>
+        <p><strong>average time</strong> to pay a claim after all documents are received</p>
+      </div>
+      <div class="why-card">
+        <div class="why-num">96%</div>
+        <p><strong>of all life claims paid</strong> — the remaining 4% for non-disclosure or fraud</p>
+      </div>
+      <div class="why-card">
+        <div class="why-num">4.6★</div>
+        <p><strong>Google reviews</strong> reflecting exceptional service and trust</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="awards-strip">
+  <div class="awards-inner">
+    <div class="section-label" style="text-align:center;">Recognition</div>
+    <h2 class="section-title" style="text-align:center;">Award-winning excellence across the <em>Middle East</em></h2>
+    <div class="awards-row">
+      <div class="award-pill"><strong>UAE Insurer of the Year</strong> — MENA II Awards 2026</div>
+      <div class="award-pill"><strong>Life Insurer of the Year</strong> — MENA II Awards 2026</div>
+      <div class="award-pill"><strong>Customer Experience Team of the Year</strong> — CX Strategy Summit 2026</div>
+      <div class="award-pill"><strong>Digital Life Insurer of the Year</strong> — Digital Insurance Award 2026</div>
+      <div class="award-pill"><strong>Best Employee Benefits Solutions</strong> — II Awards 2025</div>
+      <div class="award-pill"><strong>Insurance Company of the Year</strong> — Finance Middle East Awards</div>
+    </div>
+  </div>
+</section>
+
+<section class="testimonials">
+  <div class="section-inner">
+    <div class="section-label">Customer Stories</div>
+    <h2 class="section-title">Here's what our <em>customers</em> say</h2>
+    <div class="testi-grid">
+      <div class="testi-card">
+        <div class="stars">★★★★★</div>
+        <blockquote>"I had a great experience with Zurich. I was recently diagnosed with a critical illness and was very impressed with how smooth and easy the claim process was."</blockquote>
+        <div class="testi-name">Tina G.</div>
+      </div>
+      <div class="testi-card">
+        <div class="stars">★★★★★</div>
+        <blockquote>"Exceptionally helpful throughout the interaction — professional, attentive, and clear in communication. Prompt follow-up. Smooth and reassuring process."</blockquote>
+        <div class="testi-name">Lex C.</div>
+      </div>
+      <div class="testi-card">
+        <div class="stars">★★★★★</div>
+        <blockquote>"I am truly impressed by Zurich's exceptional service — my claim was processed with remarkable speed and handled with the highest professionalism."</blockquote>
+        <div class="testi-name">Nerry T.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="background:var(--gray-light);">
+  <div class="section-inner">
+    <div class="section-label">We're Here to Help</div>
+    <h2 class="section-title">How can we <em>help you</em> today?</h2>
+    <div class="help-grid">
+      <div class="help-card">
+        <div style="font-size:28px;">🗂️</div>
+        <h3>Manage your account</h3>
+        <p>Review and manage your policy online or get in touch to update your plan details.</p>
+        <a href="#">Manage account →</a>
+      </div>
+      <div class="help-card">
+        <div style="font-size:28px;">📄</div>
+        <h3>Make a claim</h3>
+        <p>Our team of specialists will support you at every step of the claims process.</p>
+        <a href="#">Start a claim →</a>
+      </div>
+      <div class="help-card">
+        <div style="font-size:28px;">💬</div>
+        <h3>Need advice?</h3>
+        <p>Speak to one of our dedicated advisers to find out what product is right for you.</p>
+        <a href="#">Get advice →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="survey-section" id="survey">
+  <div class="section-inner">
+    <div class="section-label">Share Your Feedback</div>
+    <h2 class="section-title">We'd love to hear <em>from you</em></h2>
+    <p class="section-sub">Your feedback helps us serve you better. Please take a few minutes to complete our short customer survey.</p>
+    <div class="survey-link-card">
+      <div class="survey-icon">📋</div>
+      <h3>Customer Satisfaction Survey</h3>
+      <p>Click the button below to open the survey. It takes just a few minutes and your feedback makes a real difference.</p>
+      <a href="https://zurich.questionpro.com/t/ARHD7Z9FOV" target="_blank" rel="noopener noreferrer" class="survey-cta-btn">
+        Start Survey &nbsp;→
+      </a>
+      <span class="survey-url">zurich.questionpro.com/t/ARHD7Z9FOV</span>
+    </div>
+  </div>
+</section>
+
+</div><!-- /page-home -->
+
+<!-- ══ LIFE INSURANCE PAGE ══ -->
+<div id="page-life" class="page">
+
+  <div class="li-hero">
+    <div class="li-hero-inner">
+      <span class="hero-badge">Life Insurance</span>
+      <h1>Protection your family<br><em>can count on</em></h1>
+      <p>From critical illness to whole-of-life cover, Zurich offers flexible plans designed to keep your loved ones financially secure — whatever happens.</p>
+      <div class="li-hero-btns">
+        <a href="https://www.zurich.ae/get-advice" target="_blank" class="btn-white">Talk to an adviser</a>
+        <a href="https://www.zurich.ae/learn-about-life-insurance" target="_blank" class="btn-outline">Learn more</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sub-tab bar -->
+  <div class="li-tab-bar">
+    <div class="li-tab-bar-inner">
+      <a href="#" class="li-tab-active" onclick="return false;">All plans</a>
+      <a href="https://www.zurich.ae/life-insurance/critical-illness-protection" target="_blank">Critical Illness</a>
+      <a href="https://www.zurich.ae/direct" target="_blank">YourLife & YourCare</a>
+      <a href="https://www.zurich.ae/life-insurance/term-assurance" target="_blank">Term Assurance</a>
+      <a href="https://www.zurich.ae/life-insurance/futura" target="_blank">Futura</a>
+      <a href="https://www.zurich.ae/learn-about-life-insurance" target="_blank">About life insurance</a>
+      <a href="https://www.zurich.ae/mso" target="_blank">Medical second opinion</a>
+    </div>
+  </div>
+
+  <!-- Product cards -->
+  <div class="li-products">
+    <div class="li-products-inner">
+      <div class="section-label">Our plans</div>
+      <h2 class="section-title">Choose the cover that's <em>right for you</em></h2>
+      <p class="section-sub">Whether you need instant no-fuss cover or a fully personalised lifetime plan, we have an option built around your needs.</p>
+
+      <div class="li-grid">
+
+        <!-- Critical Illness -->
+        <a href="https://www.zurich.ae/life-insurance/critical-illness-protection" target="_blank" class="li-card">
+          <div class="li-card-top">
+            <div class="li-card-icon">🏥</div>
+            <div>
+              <div class="li-badge">Most popular</div>
+              <h3>Critical Illness Protection</h3>
+            </div>
+          </div>
+          <div class="li-card-body">
+            <p>An insurance plan that pays you a lump sum if you're diagnosed with a serious illness — cancer, heart attack, stroke and more. This gives you financial security when you need it most, so you can focus on treatment and recovery without worrying about bills.</p>
+            <span class="li-card-link">More details</span>
+          </div>
+        </a>
+
+        <!-- YourLife & YourCare -->
+        <a href="https://www.zurich.ae/direct" target="_blank" class="li-card">
+          <div class="li-card-top">
+            <div class="li-card-icon">⚡</div>
+            <div>
+              <div class="li-badge li-badge-green">Instant cover</div>
+              <h3>YourLife & YourCare</h3>
+            </div>
+          </div>
+          <div class="li-card-body">
+            <p>Instant life and critical illness coverage with no medical exams or tests required. These plans pay a lump sum on death or on diagnosis of a critical illness such as cancer. Coverage starts at less than AED 3 per day — get covered in minutes online.</p>
+            <span class="li-card-link">Buy now</span>
+          </div>
+        </a>
+
+        <!-- Term Assurance -->
+        <a href="https://www.zurich.ae/life-insurance/term-assurance" target="_blank" class="li-card">
+          <div class="li-card-top">
+            <div class="li-card-icon">📋</div>
+            <div>
+              <div class="li-badge">Tailored</div>
+              <h3>Term Assurance</h3>
+            </div>
+          </div>
+          <div class="li-card-body">
+            <p>A more tailored plan that pays a lump sum on death, based on your health and lifestyle. Cover yourself and your spouse with a single policy, and choose between fixed or decreasing coverage amounts depending on what best suits your financial needs.</p>
+            <span class="li-card-link">More details</span>
+          </div>
+        </a>
+
+        <!-- Futura -->
+        <a href="https://www.zurich.ae/life-insurance/futura" target="_blank" class="li-card">
+          <div class="li-card-top">
+            <div class="li-card-icon">✨</div>
+            <div>
+              <div class="li-badge">Premium</div>
+              <h3>Futura</h3>
+            </div>
+          </div>
+          <div class="li-card-body">
+            <p>Our most comprehensive and customisable plan, designed to create a personalised solution for your lifetime. Choose between several options — including which funds your premiums are invested into — for a plan that evolves as your life does.</p>
+            <span class="li-card-link">More details</span>
+          </div>
+        </a>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Trust strip -->
+  <div class="li-trust">
+    <div class="li-trust-inner">
+      <div>
+        <div class="li-trust-num">98.1%</div>
+        <div class="li-trust-lbl">of life insurance claims paid over the last three years</div>
+      </div>
+      <div>
+        <div class="li-trust-num">AED 3</div>
+        <div class="li-trust-lbl">per day — starting cost for YourLife & YourCare plans</div>
+      </div>
+      <div>
+        <div class="li-trust-num">6%</div>
+        <div class="li-trust-lbl">of customers need a medical — most get covered with no exam</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FAQ -->
+  <div class="li-faq">
+    <div class="li-faq-inner">
+      <div class="section-label">Common questions</div>
+      <h2 class="section-title">You might be <em>wondering…</em></h2>
+
+      <div class="li-faq-item" onclick="toggleLiFaq(this)">
+        <div class="li-faq-q">Will Zurich pay my claims?</div>
+        <div class="li-faq-a">We paid 98.1% of life insurance claims over the last three years. The only time we decline a claim is due to non-disclosure of an existing health condition or a false claim. We're part of Zurich Insurance Group, one of the largest and most reliable global insurers since 1872.</div>
+      </div>
+      <div class="li-faq-item" onclick="toggleLiFaq(this)">
+        <div class="li-faq-q">How much does life insurance cost?</div>
+        <div class="li-faq-a">Prices are based on the coverage amount and the term you choose, as well as your age, lifestyle, and health profile. Our YourLife & YourCare plans start at less than AED 3 per day — get a quote online in minutes.</div>
+      </div>
+      <div class="li-faq-item" onclick="toggleLiFaq(this)">
+        <div class="li-faq-q">How much life insurance do I need?</div>
+        <div class="li-faq-a">10x your annual salary is a common rule of thumb. It sounds like a lot, but consider what it needs to cover: a mortgage or rent, debt repayment, your children's education, an emergency fund, and everyday living expenses for your dependants.</div>
+      </div>
+      <div class="li-faq-item" onclick="toggleLiFaq(this)">
+        <div class="li-faq-q">Will I need to go for a medical exam?</div>
+        <div class="li-faq-a">Only 6% of customers in our target segment (up to 46 years old with less than USD 1 million cover) need a medical. With YourLife & YourCare, there are no medical exams required at all — you can get covered instantly online.</div>
+      </div>
+      <div class="li-faq-item" onclick="toggleLiFaq(this)">
+        <div class="li-faq-q">I have a pre-existing condition — can I still be covered?</div>
+        <div class="li-faq-a">Yes. Our team is experienced with customers with pre-existing conditions including diabetes, hypertension, and other chronic illnesses. We'll assess your situation individually and work to find you appropriate coverage.</div>
+      </div>
+      <div class="li-faq-item" onclick="toggleLiFaq(this)">
+        <div class="li-faq-q">Who can I speak to for help?</div>
+        <div class="li-faq-a">Our dedicated advisers will take the time to understand your situation and answer any questions to help you find the right solution. They're not just qualified — they're committed to supporting you for the long term. <a href="https://www.zurich.ae/get-advice" target="_blank" style="color:var(--blue);font-weight:600;">Get in touch →</a></div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /page-life -->
+
+<!-- Overlay -->
+<div class="feedback-overlay" id="feedbackOverlay" onclick="closeFeedback()"></div>
+
+<!-- Floating tab -->
+<div class="feedback-tab" id="feedbackTab">
+  <button class="feedback-tab-btn" onclick="openFeedback()" aria-label="Share Feedback">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+    Share Feedback
+  </button>
+</div>
+
+<!-- Feedback panel -->
+<div class="feedback-panel" id="feedbackPanel">
+
+  <!-- TOP: header -->
+  <div class="feedback-panel-header">
+    <div class="title">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+      Share Your Feedback
+    </div>
+    <button class="feedback-panel-close" onclick="closeFeedback()" aria-label="Close">✕</button>
+  </div>
+
+  <!-- MIDDLE: survey form -->
+  <div class="fp-body" id="fp-survey">
+    <div class="fp-intro">
+      <div style="display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:14px;">
+        <div style="width:38px;height:38px;background:var(--blue);border-radius:4px;display:flex;align-items:center;justify-content:center;color:white;font-size:20px;font-weight:900;font-family:'Source Serif 4',serif;letter-spacing:-2px;">Z</div>
+        <span style="font-family:'Source Serif 4',serif;font-size:22px;font-weight:600;color:var(--blue);letter-spacing:-0.3px;">Zurich</span>
+      </div>
+      <p>We'd love to know what you think. It only takes a minute.</p>
+    </div>
+
+    <div class="fp-q">
+      <div class="fp-q-label">How likely is it that you would recommend <strong>Zurich Middle East</strong> to a friend or colleague?</div>
+      <div class="fp-nps-scale">
+        <div class="fp-nps-row" id="npsRow"></div>
+        <div class="fp-nps-labels">
+          <span>Not at all likely</span>
+          <span>Extremely likely</span>
+        </div>
+      </div>
+      <div class="fp-nps-selected" id="npsSelected"></div>
+    </div>
+
+    <div class="fp-q">
+      <div class="fp-q-label">Share your feedback <span class="fp-opt">(optional)</span></div>
+      <textarea id="fpText" class="fp-textarea" placeholder="Tell us about your experience…" rows="4"></textarea>
+    </div>
+
+    <button class="fp-submit" id="fpSubmitBtn" onclick="submitFeedback()">Submit Feedback</button>
+    <p class="fp-privacy">Your response is anonymous and helps us improve.</p>
+  </div>
+
+  <!-- Thank you state -->
+  <div class="fp-body fp-thanks" id="fp-thanks" style="display:none;">
+    <div class="fp-thanks-icon">✓</div>
+    <h3>Thank you!</h3>
+    <p>Your feedback has been submitted. We truly appreciate you taking the time to share your thoughts.</p>
+    <button class="fp-close-btn" onclick="closeFeedback()">Close</button>
+  </div>
+
+  <!-- BOTTOM: QuestionPro branding footer -->
+  <div class="feedback-panel-footer">
+    <span class="fp-footer-label">Powered by</span>
+    <a href="https://www.questionpro.com" target="_blank" rel="noopener" class="fp-footer-logo" title="QuestionPro">
+      <span class="qp-icon">
+        <!-- Q lettermark -->
+        <svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+          <text x="2" y="15" font-family="Arial, sans-serif" font-size="14" font-weight="900" fill="white">Q</text>
+        </svg>
+      </span>
+      <span class="qp-wordmark">QuestionPro</span>
+    </a>
+  </div>
+
+</div>
+
+<script>
+  // ── Page switching ──
+  function showPage(id) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById('page-' + id).classList.add('active');
+    document.getElementById('nav-home').classList.toggle('active', id === 'home');
+    document.getElementById('nav-life').classList.toggle('active', id === 'life');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  // ── Life insurance FAQ ──
+  function toggleLiFaq(el) { el.classList.toggle('open'); }
+
+  const npsRow = document.getElementById('npsRow');
+  let selectedNPS = null;
+
+  for (let i = 0; i <= 10; i++) {
+    const btn = document.createElement('button');
+    btn.className = 'fp-nps-btn ' + (i <= 6 ? 'detractor' : i <= 8 ? 'passive' : 'promoter');
+    btn.textContent = i;
+    btn.setAttribute('aria-label', 'Score ' + i);
+    btn.onclick = () => selectNPS(i, btn);
+    npsRow.appendChild(btn);
+  }
+
+  function selectNPS(val, btn) {
+    selectedNPS = val;
+    document.querySelectorAll('.fp-nps-btn').forEach(b => b.classList.remove('selected'));
+    btn.classList.add('selected');
+    const labels = ['Not at all likely','Unlikely','Unlikely','Unlikely','Somewhat unlikely','Neutral','Somewhat likely','Likely','Likely','Very likely','Extremely likely'];
+    const colors = ['#dc2626','#dc2626','#dc2626','#dc2626','#dc2626','#dc2626','#dc2626','#d97706','#d97706','#16a34a','#16a34a'];
+    const sel = document.getElementById('npsSelected');
+    sel.textContent = val + ' — ' + labels[val];
+    sel.style.color = colors[val];
+  }
+
+  function openFeedback() {
+    document.getElementById('feedbackPanel').classList.add('open');
+    document.getElementById('feedbackOverlay').classList.add('visible');
+    document.getElementById('feedbackTab').style.display = 'none';
+  }
+
+  function closeFeedback() {
+    document.getElementById('feedbackPanel').classList.remove('open');
+    document.getElementById('feedbackOverlay').classList.remove('visible');
+    document.getElementById('feedbackTab').style.display = 'flex';
+    setTimeout(resetForm, 400);
+  }
+
+  function resetForm() {
+    selectedNPS = null;
+    document.querySelectorAll('.fp-nps-btn').forEach(b => b.classList.remove('selected'));
+    document.getElementById('npsSelected').textContent = '';
+    document.getElementById('fpText').value = '';
+    document.getElementById('fp-survey').style.display = 'flex';
+    document.getElementById('fp-thanks').style.display = 'none';
+    const btn = document.getElementById('fpSubmitBtn');
+    btn.disabled = false;
+    btn.textContent = 'Submit Feedback';
+  }
+
+  async function submitFeedback() {
+    const text = document.getElementById('fpText').value.trim();
+    const btn = document.getElementById('fpSubmitBtn');
+    btn.disabled = true;
+    btn.textContent = 'Submitting…';
+    try {
+      await fetch('https://zurich.questionpro.com/t/ARHD7Z9FOV', {
+        method: 'POST', mode: 'no-cors',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: new URLSearchParams({ nps: selectedNPS ?? '', feedback: text })
+      });
+    } catch(_) {}
+    document.getElementById('fp-survey').style.display = 'none';
+    document.getElementById('fp-thanks').style.display = 'flex';
+  }
+
+  // ── Inline Intercept Popup ──
+  // Mirrors Intercept #1446 / Survey 13638620 without the external SDK.
+  // Works inside the Claude artifact sandbox (iframe embed, no external scripts).
+  // Triggers only on the Life Insurance "All Plans" page, 5s after landing.
+
+  // ── Intercept timing: works in artifact sandbox, real browser, and under scroll ──
+  // Uses requestAnimationFrame (RAF) as the clock — it ticks every ~16ms
+  // regardless of setTimeout throttling, scroll suppression, or sandbox restrictions.
+  // Falls back gracefully if RAF is unavailable.
+
+  let _interceptShown    = false;
+  let _interceptLandTime = null;
+  let _interceptRafId    = null;
+  const INTERCEPT_DELAY  = 5000; // ms
+
+  function _showInterceptPopup() {
+    if (_interceptShown) return;
+    _interceptShown = true;
+    _stopRaf();
+    icpReset();
+    document.getElementById('intercept-overlay').style.display = 'flex';
+  }
+
+  function _closeInterceptPopup() {
+    document.getElementById('intercept-overlay').style.display = 'none';
+  }
+
+  function _rafTick() {
+    if (_interceptShown || !_interceptLandTime) return;
+    if ((Date.now() - _interceptLandTime) >= INTERCEPT_DELAY) {
+      _showInterceptPopup();
+    } else {
+      _interceptRafId = requestAnimationFrame(_rafTick);
+    }
+  }
+
+  function _startInterceptTimer() {
+    _stopRaf();
+    if (_interceptShown) return;
+    _interceptLandTime = Date.now();
+    _interceptRafId = requestAnimationFrame(_rafTick);
+  }
+
+  function _stopRaf() {
+    if (_interceptRafId) { cancelAnimationFrame(_interceptRafId); _interceptRafId = null; }
+    _interceptLandTime = null;
+  }
+
+  const _origShowPage = showPage;
+  showPage = function(id) {
+    _origShowPage(id);
+    if (id === 'life') {
+      _startInterceptTimer();
+    } else {
+      _stopRaf();
+    }
+  };
+
+  // ── Native Intercept Survey Logic ──
+  var icpAnswers = {};
+  var icpCurrentQ = 1;
+  var icpTotalQ = 5; // default (Q6 conditional)
+
+  var icpContactTriggers = ['Speak to a Zurich adviser', 'Get a price / quote'];
+
+  function icpSelectOpt(el) {
+    var q = el.getAttribute('data-q');
+    // Deselect siblings
+    el.parentNode.querySelectorAll('.icp-opt').forEach(function(o) { o.classList.remove('selected'); });
+    el.classList.add('selected');
+    icpAnswers['Q' + q] = el.getAttribute('data-val');
+    // Auto-advance after short delay
+    setTimeout(function() { icpNext(parseInt(q)); }, 320);
+  }
+
+  function icpNext(currentQ) {
+    var nextQ = currentQ + 1;
+
+    if (currentQ === 5) {
+      var ans5 = icpAnswers['Q5'] || '';
+      var needsContact = icpContactTriggers.indexOf(ans5) !== -1;
+      if (needsContact) {
+        icpShowQ(6);
+        icpTotalQ = 6;
+        icpUpdateProgress(6, 6);
+      } else {
+        // Show simple submit button
+        document.getElementById('icp-q5-submit').style.display = 'block';
+        icpUpdateProgress(5, 5);
+      }
+      return;
+    }
+
+    if (nextQ <= 5) {
+      icpShowQ(nextQ);
+      icpUpdateProgress(nextQ, 5);
+    }
+  }
+
+  function icpShowQ(n) {
+    // Hide all questions
+    for (var i = 1; i <= 6; i++) {
+      var el = document.getElementById('icp-q' + i);
+      if (el) el.style.display = 'none';
+    }
+    document.getElementById('icp-q5-submit').style.display = 'none';
+    var target = document.getElementById('icp-q' + n);
+    if (target) target.style.display = 'block';
+    icpCurrentQ = n;
+    // Scroll to top of survey body
+    var body = document.getElementById('intercept-survey-body');
+    if (body) body.scrollTop = 0;
+  }
+
+  function icpUpdateProgress(current, total) {
+    var pct = Math.round((current / total) * 100);
+    document.getElementById('icp-progress-bar').style.width = pct + '%';
+    document.getElementById('icp-progress-pct').textContent = pct + '%';
+    document.getElementById('icp-progress-label').textContent = 'Question ' + current + ' of ' + total;
+  }
+
+  async function icpSubmit() {
+    // Collect contact fields if visible
+    if (document.getElementById('icp-q6').style.display !== 'none') {
+      icpAnswers['firstName'] = document.getElementById('icp-fname').value;
+      icpAnswers['lastName']  = document.getElementById('icp-lname').value;
+      icpAnswers['email']     = document.getElementById('icp-email').value;
+      icpAnswers['phone']     = document.getElementById('icp-phone').value;
+    }
+    // Submit silently to QP (no-cors, best-effort)
+    try {
+      await fetch('https://zurich.questionpro.com/t/ARHD7Z9FS6', {
+        method: 'POST', mode: 'no-cors',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: new URLSearchParams(icpAnswers)
+      });
+    } catch(_) {}
+    // Show thank you
+    document.getElementById('intercept-survey-body').querySelectorAll('.icp-q').forEach(function(el) { el.style.display = 'none'; });
+    document.getElementById('icp-q5-submit').style.display = 'none';
+    document.getElementById('icp-progress-bar').closest('div').parentNode.style.display = 'none';
+    document.getElementById('icp-thanks').style.display = 'block';
+  }
+
+  function icpReset() {
+    icpAnswers = {};
+    icpCurrentQ = 1;
+    icpTotalQ = 5;
+    // Hide all questions, show Q1
+    for (var i = 1; i <= 6; i++) {
+      var el = document.getElementById('icp-q' + i);
+      if (el) el.style.display = 'none';
+    }
+    document.getElementById('icp-q1').style.display = 'block';
+    document.getElementById('icp-q5-submit').style.display = 'none';
+    document.getElementById('icp-thanks').style.display = 'none';
+    // Restore progress bar
+    var progWrap = document.getElementById('icp-progress-bar');
+    if (progWrap) {
+      progWrap.closest('div').parentNode.style.display = 'block';
+    }
+    icpUpdateProgress(1, 5);
+    // Clear all selected states
+    document.querySelectorAll('.icp-opt').forEach(function(o) { o.classList.remove('selected'); });
+    // Clear contact fields
+    ['icp-fname','icp-lname','icp-email','icp-phone'].forEach(function(id) {
+      var el = document.getElementById(id);
+      if (el) el.value = '';
+    });
+  }
+
+  // Wire up option clicks after DOM ready
+  document.addEventListener('DOMContentLoaded', function() {
+    document.querySelectorAll('.icp-opt').forEach(function(opt) {
+      opt.addEventListener('click', function() { icpSelectOpt(this); });
+    });
+  });
+
+</script>
+
+<!-- ── Inline Intercept Popup Modal ── -->
+<div id="intercept-overlay" style="
+  display:none;
+  position:fixed;inset:0;
+  background:rgba(0,0,0,0.55);
+  z-index:99999;
+  align-items:center;
+  justify-content:center;
+">
+  <div style="
+    width:520px;max-width:95vw;
+    height:600px;max-height:90vh;
+    border-radius:14px;
+    overflow:hidden;
+    box-shadow:0 24px 60px rgba(0,0,51,0.35);
+    display:flex;flex-direction:column;
+    background:white;
+  ">
+    <!-- Header: Zurich blue, title + close -->
+    <div style="
+      background:#003399;
+      color:white;
+      padding:16px 20px 14px;
+      display:flex;align-items:flex-start;justify-content:space-between;
+      flex-shrink:0;
+    ">
+      <div>
+        <div style="font-family:'DM Sans',sans-serif;font-size:16px;font-weight:700;letter-spacing:0.01em;">
+          Quick question for you
+        </div>
+        <div style="font-family:'DM Sans',sans-serif;font-size:12px;opacity:0.82;margin-top:3px;">
+          Help us show you the right information &mdash; takes under a minute.
+        </div>
+      </div>
+      <button onclick="_closeInterceptPopup()" style="
+        background:rgba(255,255,255,0.15);border:none;color:white;
+        width:28px;height:28px;border-radius:50%;cursor:pointer;
+        font-size:16px;line-height:1;flex-shrink:0;margin-left:12px;margin-top:2px;
+        display:flex;align-items:center;justify-content:center;
+      ">&#x2715;</button>
+    </div>
+    <!-- Native survey body -->
+    <div id="intercept-survey-body" style="flex:1;overflow-y:auto;padding:24px 24px 8px;">
+
+      <!-- Progress bar -->
+      <div style="margin-bottom:20px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+          <span id="icp-progress-label" style="font-size:11px;color:#6b7280;font-family:'DM Sans',sans-serif;">Question 1 of 5</span>
+          <span id="icp-progress-pct" style="font-size:11px;color:#003399;font-weight:600;font-family:'DM Sans',sans-serif;">20%</span>
+        </div>
+        <div style="height:4px;background:#e8ecf2;border-radius:4px;overflow:hidden;">
+          <div id="icp-progress-bar" style="height:100%;background:#003399;border-radius:4px;transition:width 0.3s;width:20%;"></div>
+        </div>
+      </div>
+
+      <!-- Q1 -->
+      <div class="icp-q" id="icp-q1">
+        <div class="icp-q-text">What brought you to this page today?</div>
+        <div class="icp-options" id="icp-opts-1">
+          <div class="icp-opt" data-q="1" data-val="I'm researching life insurance options">I'm researching life insurance options</div>
+          <div class="icp-opt" data-q="1" data-val="I want to get a quote or price">I want to get a quote or price</div>
+          <div class="icp-opt" data-q="1" data-val="I'm comparing Zurich to other providers">I'm comparing Zurich to other providers</div>
+          <div class="icp-opt" data-q="1" data-val="I already have a policy and have a question">I already have a policy and have a question</div>
+          <div class="icp-opt" data-q="1" data-val="Just browsing / exploring">Just browsing / exploring</div>
+        </div>
+      </div>
+
+      <!-- Q2 -->
+      <div class="icp-q" id="icp-q2" style="display:none;">
+        <div class="icp-q-text">Which product caught your attention?</div>
+        <div class="icp-options">
+          <div class="icp-opt" data-q="2" data-val="Critical Illness Protection">Critical Illness Protection</div>
+          <div class="icp-opt" data-q="2" data-val="YourLife & YourCare (instant cover)">YourLife &amp; YourCare (instant cover)</div>
+          <div class="icp-opt" data-q="2" data-val="Term Assurance">Term Assurance</div>
+          <div class="icp-opt" data-q="2" data-val="Futura (whole life)">Futura (whole life)</div>
+          <div class="icp-opt" data-q="2" data-val="Not sure yet — still exploring">Not sure yet — still exploring</div>
+        </div>
+      </div>
+
+      <!-- Q3 -->
+      <div class="icp-q" id="icp-q3" style="display:none;">
+        <div class="icp-q-text">Did this page make your options clear?</div>
+        <div class="icp-options">
+          <div class="icp-opt" data-q="3" data-val="Yes, very clear">Yes, very clear</div>
+          <div class="icp-opt" data-q="3" data-val="Mostly clear">Mostly clear</div>
+          <div class="icp-opt" data-q="3" data-val="Somewhat unclear">Somewhat unclear</div>
+          <div class="icp-opt" data-q="3" data-val="No, I'm still confused">No, I'm still confused</div>
+        </div>
+      </div>
+
+      <!-- Q4 -->
+      <div class="icp-q" id="icp-q4" style="display:none;">
+        <div class="icp-q-text">What matters most to you in a life insurance plan?</div>
+        <div class="icp-options">
+          <div class="icp-opt" data-q="4" data-val="Affordable monthly premiums">Affordable monthly premiums</div>
+          <div class="icp-opt" data-q="4" data-val="High coverage amount">High coverage amount</div>
+          <div class="icp-opt" data-q="4" data-val="No medical exam required">No medical exam required</div>
+          <div class="icp-opt" data-q="4" data-val="Coverage for critical illness">Coverage for critical illness</div>
+          <div class="icp-opt" data-q="4" data-val="Flexibility to customise the plan">Flexibility to customise the plan</div>
+          <div class="icp-opt" data-q="4" data-val="Brand trust and claims reliability">Brand trust and claims reliability</div>
+        </div>
+      </div>
+
+      <!-- Q5 -->
+      <div class="icp-q" id="icp-q5" style="display:none;">
+        <div class="icp-q-text">What are you most likely to do next?</div>
+        <div class="icp-options">
+          <div class="icp-opt" data-q="5" data-val="Speak to a Zurich adviser">Speak to a Zurich adviser</div>
+          <div class="icp-opt" data-q="5" data-val="Get a price / quote">Get a price / quote</div>
+          <div class="icp-opt" data-q="5" data-val="Read more about the plans">Read more about the plans</div>
+          <div class="icp-opt" data-q="5" data-val="Compare with other providers">Compare with other providers</div>
+          <div class="icp-opt" data-q="5" data-val="Nothing right now — just browsing">Nothing right now — just browsing</div>
+        </div>
+      </div>
+
+      <!-- Q6: Contact info — shown only for "adviser" or "quote" answers on Q5 -->
+      <div class="icp-q" id="icp-q6" style="display:none;">
+        <div class="icp-q-text">Please share your contact details and a Zurich adviser will reach out.</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px;">
+          <div>
+            <label class="icp-label">First name</label>
+            <input class="icp-input" id="icp-fname" type="text" placeholder="e.g. Sarah">
+          </div>
+          <div>
+            <label class="icp-label">Last name</label>
+            <input class="icp-input" id="icp-lname" type="text" placeholder="e.g. Al Rashid">
+          </div>
+          <div>
+            <label class="icp-label">Email address</label>
+            <input class="icp-input" id="icp-email" type="email" placeholder="you@example.com">
+          </div>
+          <div>
+            <label class="icp-label">Phone number</label>
+            <input class="icp-input" id="icp-phone" type="tel" placeholder="+971 50 000 0000">
+          </div>
+        </div>
+        <button onclick="icpSubmit()" style="
+          width:100%;margin-top:18px;padding:13px;
+          background:#003399;color:white;border:none;border-radius:8px;
+          font-size:14px;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;
+          transition:background 0.2s;
+        " onmouseover="this.style.background='#002277'" onmouseout="this.style.background='#003399'">
+          Submit &amp; request a call back
+        </button>
+      </div>
+
+      <!-- Q5 no-contact submit button (shown when Q5 answer doesn't require contact) -->
+      <div id="icp-q5-submit" style="display:none;padding:4px 0 8px;">
+        <button onclick="icpSubmit()" style="
+          width:100%;padding:13px;
+          background:#003399;color:white;border:none;border-radius:8px;
+          font-size:14px;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;
+          transition:background 0.2s;
+        " onmouseover="this.style.background='#002277'" onmouseout="this.style.background='#003399'">
+          Submit feedback
+        </button>
+      </div>
+
+      <!-- Thank you screen -->
+      <div id="icp-thanks" style="display:none;text-align:center;padding:32px 16px 16px;">
+        <div style="width:60px;height:60px;background:#dcfce7;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;font-size:26px;color:#16a34a;font-weight:700;">✓</div>
+        <div style="font-family:'Source Serif 4',serif;font-size:22px;font-weight:400;color:#1a1a2e;margin-bottom:10px;">Thank you!</div>
+        <div style="font-size:14px;color:#6b7280;line-height:1.7;max-width:320px;margin:0 auto 20px;">Your responses have been recorded. A Zurich adviser will be in touch shortly if you requested a call back.</div>
+        <button onclick="_closeInterceptPopup()" style="
+          padding:11px 28px;background:#003399;color:white;border:none;
+          border-radius:8px;font-size:14px;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;
+        ">Close</button>
+      </div>
+
+    </div>
+    <!-- Footer: QuestionPro branding -->
+    <div style="
+      flex-shrink:0;
+      border-top:1px solid #e8ecf2;
+      background:#f8faff;
+      padding:8px 16px;
+      display:flex;align-items:center;justify-content:center;gap:6px;
+    ">
+      <span style="font-size:11px;color:#9ca3af;">Powered by</span>
+      <span style="
+        width:16px;height:16px;border-radius:50%;
+        background:#2B6BFF;
+        display:inline-flex;align-items:center;justify-content:center;
+        font-size:9px;font-weight:900;color:white;font-family:Arial,sans-serif;
+      ">Q</span>
+      <span style="font-size:12px;font-weight:700;color:#2B6BFF;letter-spacing:-0.2px;font-family:'DM Sans',sans-serif;">QuestionPro</span>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;">
+          <div class="logo-icon" style="background:rgba(255,255,255,0.15);">Z</div>
+          <span class="logo-text">Zurich</span>
+        </div>
+        <p>Life insurance designed to protect you and the ones you love. Talk to a Zurich financial adviser today.</p>
+        <div class="social-links" style="margin-top:20px;">
+          <a href="#" title="Facebook">f</a>
+          <a href="#" title="Instagram">in</a>
+          <a href="#" title="LinkedIn">li</a>
+          <a href="#" title="YouTube">▶</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Our Solutions</h4>
+        <ul>
+          <li><a href="#" onclick="showPage('life'); return false;">Life Insurance</a></li>
+          <li><a href="#">Savings</a></li>
+          <li><a href="#">Employee Benefits</a></li>
+          <li><a href="#">Fund Range</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Zurich Cares</a></li>
+          <li><a href="#">Magazine</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Sustainability</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Support</h4>
+        <ul>
+          <li><a href="#">Contact Us</a></li>
+          <li><a href="#">Make a Claim</a></li>
+          <li><a href="#">Get Advice</a></li>
+          <li><a href="#">Complaints</a></li>
+          <li><a href="#">Legal & Privacy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 Zurich Middle East — Licensed by the Central Bank of UAE</span>
+      <div style="display:flex;gap:20px;">
+        <a href="#">Legal & Privacy</a>
+        <a href="#">Cookies</a>
+        <a href="#">Data Pledge</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
